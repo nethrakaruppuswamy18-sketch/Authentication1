@@ -1,0 +1,6 @@
+{
+  "name": "Login Authentication System",
+  "description": "A responsive, client-side login and registration system with glassmorphism design, SHA-256 password hashing using the Web Crypto API, session tracking, password strength indicator, and dark/light mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
