@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Aura Secure</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>" />
+    <!-- Pre-render Guard: Instantly redirect unauthenticated requests to avoid UI flashes -->
+    <script type="module" crossorigin src="/Authentication1/assets/dashboard-DK_SJOXa.js"></script>
+    <link rel="modulepreload" crossorigin href="/Authentication1/assets/auth-BukMxSu_.js">
+    <link rel="stylesheet" crossorigin href="/Authentication1/assets/style-CdZPAtCh.css">
+  </head>
+  <body class="bg-gradient-to-tr from-purple-50 via-slate-50 to-indigo-100 dark:from-[#080414] dark:via-[#110b24] dark:to-[#1b143c] text-slate-800 dark:text-purple-100 flex flex-col justify-between min-h-screen relative overflow-x-hidden animate-fade-in">
+    
+    <!-- Ambient Glow Blobs -->
+    <div class="ambient-glow top-[-100px] left-[-100px] md:top-[-50px] md:left-[-50px]"></div>
+    <div class="ambient-glow-2 bottom-[-100px] right-[-100px] md:bottom-[-50px] md:right-[-50px]"></div>
+
+    <!-- Navigation Header -->
+    <header class="w-full max-w-7xl mx-auto px-6 py-4 flex justify-between items-center z-10">
+      <div class="flex items-center gap-2 select-none">
+        <div class="w-10 h-10 rounded-xl bg-purple-600 dark:bg-purple-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <span class="font-display font-bold text-xl tracking-tight bg-gradient-to-r from-purple-700 to-indigo-600 dark:from-purple-300 dark:to-indigo-300 bg-clip-text text-transparent">Aura Secure</span>
+      </div>
+      
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl border border-white/40 bg-white/30 dark:border-white/10 dark:bg-white/5 hover:bg-white/60 dark:hover:bg-white/10 transition-all cursor-pointer shadow-sm text-slate-700 dark:text-purple-300" aria-label="Toggle dark/light theme">
+          <i data-lucide="moon" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Logout Action Button -->
+        <button id="logout-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/20 hover:border-red-500/40 text-sm font-semibold transition-all cursor-pointer shadow-sm" aria-label="Sign out of your session">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Area -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-6 py-6 md:py-10 z-10 flex flex-col gap-6 md:gap-8 animate-slide-up">
+      <!-- Welcome Title banner -->
+      <div class="flex flex-col gap-1.5">
+        <h1 id="welcome-message" class="font-display font-bold text-2xl md:text-4xl tracking-tight text-slate-900 dark:text-white">Welcome back!</h1>
+        <p class="text-sm text-slate-500 dark:text-purple-300/70">Here's your current secure offline authentication status.</p>
+      </div>
+
+      <!-- Bento Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        
+        <!-- Bento Col 1: Profile Details Card -->
+        <div class="lg:col-span-1 flex flex-col gap-6">
+          <div class="glass p-6 md:p-8 rounded-2xl shadow-xl flex flex-col items-center text-center relative overflow-hidden h-full">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+            
+            <!-- User Initials Avatar with dynamic border/gradient -->
+            <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 dark:from-purple-500 dark:to-indigo-500 flex items-center justify-center text-white text-3xl font-display font-bold shadow-xl shadow-purple-500/20 mb-5 relative group">
+              <span id="avatar-initials">US</span>
+              <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 opacity-20 blur-sm group-hover:opacity-40 transition-opacity pointer-events-none"></div>
+            </div>
+
+            <!-- Profile Info labels -->
+            <div class="mb-6">
+              <h2 id="profile-username" class="font-display font-bold text-xl text-slate-900 dark:text-white leading-tight">Username</h2>
+              <p id="profile-email" class="text-sm text-slate-500 dark:text-purple-300/70 mt-1 break-all">user@example.com</p>
+            </div>
+
+            <!-- Login Meta Records -->
+            <div class="w-full space-y-4 pt-5 border-t border-slate-200/50 dark:border-white/10 text-left">
+              <!-- Timestamp item -->
+              <div class="flex flex-col gap-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400/60">Login Timestamp</span>
+                <span id="login-time" class="text-sm font-medium text-slate-700 dark:text-purple-200">Loading...</span>
+              </div>
+
+              <!-- Status badge item -->
+              <div class="flex flex-col gap-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400/60">Status</span>
+                <div id="session-status" class="mt-0.5">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-950/30 dark:text-purple-400">
+                    Checking...
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bento Col 2: Custom Statistics Cards -->
+        <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+          
+          <!-- Card A: Session Duration Counter -->
+          <div class="glass p-6 rounded-2xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:shadow-purple-500/5 transition-all group border-l-4 border-l-purple-500">
+            <div class="flex justify-between items-start mb-4">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400/60">Session Timer</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Active Session Duration</h3>
+              </div>
+              <div class="p-2 bg-purple-500/10 rounded-xl text-purple-600 dark:text-purple-400">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <span id="stat-session-duration" class="text-4xl font-mono font-bold tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-purple-200 bg-clip-text text-transparent">00:00:00</span>
+              <p class="text-xs text-slate-400 dark:text-purple-400/50 mt-1">Updates live every second</p>
+            </div>
+          </div>
+
+          <!-- Card B: Total Registered Users Database -->
+          <div class="glass p-6 rounded-2xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:shadow-purple-500/5 transition-all group border-l-4 border-l-indigo-500">
+            <div class="flex justify-between items-start mb-4">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400/60">Local Database</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Total Local Accounts</h3>
+              </div>
+              <div class="p-2 bg-indigo-500/10 rounded-xl text-indigo-600 dark:text-indigo-400">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <span id="stat-total-users" class="text-4xl font-sans font-bold tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-purple-200 bg-clip-text text-transparent">1</span>
+              <p class="text-xs text-slate-400 dark:text-purple-400/50 mt-1">Users registered in this browser</p>
+            </div>
+          </div>
+
+          <!-- Card C: Registered At Timestamp -->
+          <div class="glass p-6 rounded-2xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:shadow-purple-500/5 transition-all group border-l-4 border-l-purple-500">
+            <div class="flex justify-between items-start mb-4">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400/60">Registration Tag</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Account Created On</h3>
+              </div>
+              <div class="p-2 bg-purple-500/10 rounded-xl text-purple-600 dark:text-purple-400">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <span id="stat-reg-date" class="text-2xl font-display font-bold tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-purple-200 bg-clip-text text-transparent">Loading...</span>
+              <p class="text-xs text-slate-400 dark:text-purple-400/50 mt-2">Durable signup timestamp</p>
+            </div>
+          </div>
+
+          <!-- Card D: Security & Hashing Active Indicator -->
+          <div class="glass p-6 rounded-2xl shadow-xl flex flex-col justify-between hover:shadow-2xl hover:shadow-purple-500/5 transition-all group border-l-4 border-l-emerald-500">
+            <div class="flex justify-between items-start mb-4">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400/60">Security Level</span>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Crypto Architecture</h3>
+              </div>
+              <div class="p-2 bg-emerald-500/10 rounded-xl text-emerald-600 dark:text-emerald-400">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <span class="text-xl font-display font-bold tracking-tight text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <i data-lucide="check" class="w-5 h-5"></i>
+                SHA-256 Hashed
+              </span>
+              <p class="text-xs text-slate-400 dark:text-purple-400/50 mt-2">Web Crypto subtle digest protection</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-7xl mx-auto px-6 py-4 text-center z-10">
+      <p class="text-xs text-slate-400 dark:text-purple-400/40">
+        &copy; 2026 Aura Secure. Built with SHA-256 Web Cryptography. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      // Load Lucide icons immediately
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    </script>
+  </body>
+</html>
